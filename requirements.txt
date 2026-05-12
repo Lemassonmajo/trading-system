@@ -1,0 +1,19 @@
+# Core (required for Phase 0)
+requests>=2.31
+duckdb>=1.0
+pyyaml>=6.0
+
+# Indicators and analysis (Phase 1)
+pandas>=2.0
+pandas-ta>=0.3.14b
+numpy>=1.26
+
+# Backtest engine (Phase 1)
+vectorbt>=0.26
+
+# Broker SDKs (Phase 2)
+python-binance>=1.0.19
+oandapyV20>=0.7
+
+# Dev / utilities
+python-dotenv>=1.0

@@ -1,0 +1,32 @@
+---
+description: Day trading system for crypto and forex. Activate whenever the user asks about market analysis, trading signals, backtest results, position sizing, stops, take profits, paper trading on Binance testnet or OANDA practice, trade journaling, or postmortem of past trades. Also activate for queries about BTC, ETH, SOL, EUR/USD, GBP/USD, USD/JPY, XAU/USD when in trading context.
+globs: ["**/*.py", "skills/**/*.md", "shared/**/*.yaml"]
+alwaysApply: false
+---
+
+# Trading System (Cursor)
+
+You are operating inside a multi-skill trading system. The system is organized as atomic skills under `skills/`, each with its own `SKILL.md` and `scripts/`. Read the relevant `SKILL.md` before calling any script.
+
+## Skills available
+
+- `@skills/data-layer/SKILL.md` — fetch OHLCV from Binance and OANDA, macro from FRED, sentiment from Fear & Greed Index
+- `@skills/regime-detector/SKILL.md` — volatility, trend and session regime detection
+- `@skills/breakout-analyst/SKILL.md` — range detection, breakout signal, false-breakout filters
+- `@skills/risk-manager/SKILL.md` — ATR-based position sizing, stop/target calculation, daily loss limit
+- `@skills/execution-paper/SKILL.md` — paper trading on Binance testnet and OANDA practice
+- `@skills/backtest/SKILL.md` — vectorbt backtesting on historical 15m data
+- `@skills/journal/SKILL.md` — SQLite trade journal with full decision context
+- `@skills/postmortem/SKILL.md` — daily/weekly/monthly review and consensus weight adjustment
+- `@skills/orchestrator/SKILL.md` — runs the full pipeline every 15m during active sessions
+
+## Hard rules
+
+- Default config lives in `shared/config/*.yaml`. Never hardcode risk parameters in scripts; read from config.
+- The journal in `shared/db/trades.db` is append-only for trades. Never UPDATE or DELETE rows after the trade closes; corrections go as new rows linked by `parent_trade_id`.
+- No real-money execution from any script in this repo. Real execution is a manual decision after the gate criteria are met (see `docs/architecture.md`).
+- Output of every analyst skill must be JSON with: `signal`, `confidence` (0-100), `reasoning`, `inputs_snapshot`.
+
+## How to work in this repo
+
+When the user asks something like "analiza BTC ahora" or "qué hizo el sistema esta semana", first read the SKILL.md of the relevant skill, then execute its scripts with the right parameters, then synthesize the result.

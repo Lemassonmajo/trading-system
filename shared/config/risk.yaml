@@ -1,0 +1,36 @@
+# Risk parameters — read by risk-manager and respected across all skills.
+# Conservative defaults for Phase 0-3.
+
+risk_per_trade_pct: 0.5         # % of equity at risk per trade
+max_concurrent_trades: 3
+daily_loss_limit_pct: 1.5       # if today's loss reaches this, no new entries
+max_drawdown_pct: 10            # if reached, system halts and requires manual review
+min_r_reward: 1.5               # minimum R:R for any signal
+
+correlation_limit:
+  same_direction_correlated: 2   # applied per group below
+  # Crypto: count same-direction positions across BTC/ETH/SOL
+  crypto_group: [BTCUSDT, ETHUSDT, SOLUSDT]
+  # Forex/XAU: pairs where LONG = anti-USD (USD is quote currency, or XAU)
+  forex_usd_group: [EUR_USD, GBP_USD, AUD_USD, NZD_USD, XAU_USD]
+  # Forex: pairs where SHORT = anti-USD (USD is base currency)
+  usd_base_group: [USD_JPY, USD_CAD, USD_CHF]
+  # No netting: counts are per side independently (long vs short checked separately)
+  usd_strength_aware: true
+
+trailing:
+  method: chandelier             # chandelier | atr_step | structural
+  chandelier_period: 22
+  chandelier_atr_mult: 3
+  move_to_breakeven_at: 1.0      # at 1.0R unrealized profit, move stop to entry
+  partial_take_profit_at: 1.0    # take 50% off at 1.0R
+  partial_take_profit_pct: 50
+
+# Gate criteria to allow promotion from paper to real money.
+# ALL must be true sustained over the window before the system suggests microposiciones.
+gate_to_real_money:
+  window_days: 28
+  min_trades: 40
+  min_profit_factor: 1.3
+  max_drawdown_pct: 5
+  required_consistency: weekly_positive_at_least_3_of_4_weeks

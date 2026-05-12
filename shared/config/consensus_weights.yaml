@@ -1,0 +1,34 @@
+# Consensus weights — how the orchestrator combines signals from multiple analysts.
+# Phase 1 has a single analyst (breakout), so weights are trivial.
+# When new analysts come online (mean-reversion, momentum), weights here matter.
+
+version: 1
+effective_from: "2026-05-11"
+notes: "Initial baseline. Only breakout-analyst active in Phase 1."
+
+# Per-analyst base weight (must sum to 1.0 across active analysts)
+analyst_weights:
+  breakout-analyst: 1.0
+  # mean-reversion-analyst: 0.0   # not yet active
+  # momentum-analyst:      0.0    # not yet active
+
+# Per-regime multipliers applied to analyst confidence after the base weight.
+# Index: regime_key -> {analyst -> multiplier}
+# regime_key is "<volatility>_<trend>" — session is handled separately as a gate.
+regime_multipliers:
+  low_vol_range:        {breakout-analyst: 1.2}   # cleanest breakouts here
+  medium_vol_up:        {breakout-analyst: 1.1}
+  medium_vol_down:      {breakout-analyst: 1.1}
+  medium_vol_range:     {breakout-analyst: 1.0}
+  high_vol_up:          {breakout-analyst: 0.8}
+  high_vol_down:        {breakout-analyst: 0.8}
+  high_vol_range:       {breakout-analyst: 0.7}   # too noisy
+
+# Session gates — hard filters before any consensus runs.
+session_gates:
+  forex:
+    block: [dead]
+    favor: [overlap_lon_ny, london, ny]
+  crypto:
+    block: []                      # 24/7 OK
+    favor: [overlap_lon_ny, ny]

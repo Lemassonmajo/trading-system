@@ -1,0 +1,22 @@
+{
+  "name": "trading-system",
+  "version": "0.1.0",
+  "description": "Day trading sistematizado para crypto y forex con análisis multi-capa (régimen, breakout, riesgo), paper trading, backtest y postmortem con loop de aprendizaje.",
+  "author": "Jorge Polo / industriapolo.com",
+  "license": "MIT",
+  "skills": [
+    "skills/data-layer",
+    "skills/regime-detector",
+    "skills/breakout-analyst",
+    "skills/risk-manager",
+    "skills/execution-paper",
+    "skills/backtest",
+    "skills/journal",
+    "skills/postmortem",
+    "skills/orchestrator"
+  ],
+  "compatibility": {
+    "clients": ["claude-code", "claude-desktop", "cursor"],
+    "python": ">=3.11"
+  }
+}
